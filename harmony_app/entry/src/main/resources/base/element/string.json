@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "匠准扫描：手动四角 + 参数手调的本地文档扫描" },
+    { "name": "EntryAbility_desc", "value": "匠准扫描" },
+    { "name": "EntryAbility_label", "value": "匠准扫描" }
+  ]
+}

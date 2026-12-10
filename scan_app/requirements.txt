@@ -1,0 +1,7 @@
+# Harmony-scan 后端依赖（系统 Python 3.14，无 venv）
+# 安装：python3 -m pip install --break-system-packages -r requirements.txt
+# 说明：仅经典 CV / Web 依赖，禁止引入任何深度学习框架（torch/tensorflow/onnx 等）。
+opencv-python-headless==5.1.0.95
+flask>=3.1,<4
+numpy>=2.0
+pillow>=10.0

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>匠准扫描 TweakScan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M8 12V8h4M20 8h4v4M24 20v4h-4M12 24H8v-4' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <!-- 线稿图标（内联 SVG，2px stroke，直角） -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <rect width="32" height="32" fill="currentColor"/>
+      <path d="M9 13V9h4M19 9h4v4M23 19v4h-4M13 23H9v-4M12.5 16h7" fill="none" stroke="#fff" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4M7 9l5-5 5 5M4 15v4c0 .6.4 1 1 1h14c.6 0 1-.4 1-1v-4" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M4 10a8 8 0 1 1 1 6M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24">
+      <path d="M7 3v14h14M3 7h14v14" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="5" y="5" width="4" height="4" fill="currentColor"/>
+      <rect x="15" y="15" width="4" height="4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-result" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 12h8M8 8h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M3 17l5-5 4 4 4-4 5 5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="6" y="7" width="3" height="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 8v5M12 16v1" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-apply" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-corner" viewBox="0 0 24 24">
+      <path d="M4 11V4h7M13 4h7v7M20 13v7h-7M11 20H4v-7" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+      <div class="brand-text">
+        <span class="brand-cn">匠准扫描</span>
+        <span class="brand-en">TweakScan</span>
+      </div>
+    </div>
+
+    <div class="source-bar">
+      <div class="demo-picker">
+        <button type="button" class="picker-btn" id="demoBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="demoMenu" title="切换演示图">
+          <span class="picker-thumb-wrap">
+            <img id="demoBtnThumb" class="picker-thumb" alt="" draggable="false">
+            <svg class="picker-thumb-ph" aria-hidden="true"><use href="#i-image"></use></svg>
+          </span>
+          <span class="picker-text">
+            <span class="picker-label" id="demoBtnLabel">正在加载演示图…</span>
+            <span class="picker-meta" id="demoBtnMeta">—</span>
+          </span>
+          <svg class="picker-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </button>
+        <div class="demo-menu" id="demoMenu" role="listbox" aria-label="演示图列表" hidden></div>
+      </div>
+
+      <button type="button" class="btn" id="uploadBtn" title="上传本机图片（JPG / PNG / WebP，≤40 MiB）">
+        <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+        <span>上传图片</span>
+      </button>
+      <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+    </div>
+
+    <button type="button" class="btn" id="resetAllBtn" title="恢复全部参数默认值">
+      <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+      <span>重置全部参数</span>
+    </button>
+  </header>
+
+  <div class="statusbar" role="status" aria-label="处理状态">
+    <div class="status-item"><span class="status-k">图片尺寸</span><span class="status-v" id="stImageSize">—</span></div>
+    <div class="status-item"><span class="status-k">输出尺寸</span><span class="status-v" id="stOutSize">—</span></div>
+    <div class="status-item"><span class="status-k">旋转</span><span class="status-v" id="stRotation">—</span></div>
+    <div class="status-item"><span class="status-k">预览耗时</span><span class="status-v" id="stPreviewTime">—</span></div>
+    <div class="status-item"><span class="status-k">全分辨率</span><span class="status-v" id="stExportTime">—</span></div>
+    <div class="status-spacer"></div>
+    <div class="status-item status-item-mode" id="statusModeItem"><span class="status-k">状态</span><span class="status-v" id="stMode">编辑四角</span></div>
+  </div>
+
+  <main class="layout" id="main">
+    <section class="viewport panel" aria-label="图像视口">
+      <div class="viewport-head">
+        <div class="tabs" role="tablist" aria-label="视口模式">
+          <button type="button" class="tab is-active" role="tab" id="tabEdit" aria-selected="true" aria-controls="panelEdit" data-tab="edit">
+            <svg class="icon" aria-hidden="true"><use href="#i-crop"></use></svg>
+            <span>编辑四角</span>
+          </button>
+          <button type="button" class="tab" role="tab" id="tabResult" aria-selected="false" aria-controls="panelResult" tabindex="-1" data-tab="result">
+            <svg class="icon" aria-hidden="true"><use href="#i-result"></use></svg>
+            <span>校正结果</span>
+          </button>
+        </div>
+        <span class="viewport-caption" id="viewportCaption">拖动四角 → 应用 → 查看结果</span>
+      </div>
+
+      <div class="viewport-body">
+        <!-- 编辑四角 -->
+        <div class="tab-panel" id="panelEdit" role="tabpanel" aria-labelledby="tabEdit">
+          <div class="edit-toolbar">
+            <p class="edit-hint">
+              拖动 4 个角点到纸张四角，再点「应用四角 · 查看结果」
+              <span class="dirty-badge" id="editDirtyBadge" hidden>未应用</span>
+            </p>
+            <div class="edit-actions">
+              <button type="button" class="btn" id="resetQuadBtn" title="恢复为初始整图四角">
+                <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+                <span>重置四角</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="applyQuadBtn" title="用当前四角生成预览并切换到结果页">
+                <svg class="icon" aria-hidden="true"><use href="#i-apply"></use></svg>
+                <span id="applyQuadText">应用四角 · 查看结果</span>
+                <span class="spinner spinner-sm" id="applyQuadSpinner" hidden aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="stage stage-edit" id="editStage">
+            <span class="corner-mark cm-tl" aria-hidden="true"></span>
+            <span class="corner-mark cm-tr" aria-hidden="true"></span>
+            <span class="corner-mark cm-bl" aria-hidden="true"></span>
+            <span class="corner-mark cm-br" aria-hidden="true"></span>
+            <div class="editor-wrap" id="editorWrap">
+              <img id="editImg" class="stage-img" alt="原图（拖动四角标定纸张边界）" draggable="false">
+              <canvas id="quadCanvas" class="quad-canvas" tabindex="0" role="application"
+                      aria-label="四角编辑器：按 1-4 选择角点，方向键移动，Shift 加速"></canvas>
+              <div class="magnifier" id="magnifier" hidden>
+                <canvas id="magCanvas" width="176" height="176"></canvas>
+                <span class="mag-coord" id="magCoord">—</span>
+              </div>
+            </div>
+            <div class="img-fallback" id="editFallback" hidden>
+              <svg class="fallback-icon" aria-hidden="true"><use href="#i-image"></use></svg>
+              <p>原图预览加载失败</p>
+              <button type="button" class="btn btn-sm" id="editRetryBtn">重试加载</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 校正结果 -->
+        <div class="tab-panel" id="panelResult" role="tabpanel" aria-labelledby="tabResult" hidden>
+          <div class="result-toolbar">
+            <div class="segmented" id="compareSeg" role="group" aria-label="对比图层">
+              <button type="button" class="seg-btn is-active" data-view="result" aria-pressed="true">结果</button>
+              <button type="button" class="seg-btn" data-view="raw" aria-pressed="false">未增强校正</button>
+              <button type="button" class="seg-btn" data-view="original" aria-pressed="false">原图</button>
+            </div>
+            <span class="result-meta" id="resultMeta">—</span>
+          </div>
+          <div class="notice" id="unappliedNotice" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-warn"></use></svg>
+            <span>四角已修改，尚未应用</span>
+            <button type="button" class="btn btn-sm" id="noticeApplyBtn">应用四角</button>
+          </div>
+          <div class="stage" id="resultStage">
+            <span class="corner-mark cm-tl" aria-hidden="true"></span>
+            <span class="corner-mark cm-tr" aria-hidden="true"></span>
+            <span class="corner-mark cm-bl" aria-hidden="true"></span>
+            <span class="corner-mark cm-br" aria-hidden="true"></span>
+            <img id="resultImg" class="stage-img" alt="透视校正结果" draggable="false">
+            <div class="result-empty" id="resultEmpty" hidden>
+              <svg class="empty-icon" aria-hidden="true"><use href="#i-result"></use></svg>
+              <p class="empty-title">尚未生成校正结果</p>
+              <p class="empty-sub">请先在「编辑四角」页调整四角，再点击「应用四角 · 查看结果」</p>
+              <button type="button" class="btn btn-primary" id="goEditBtn">去编辑四角</button>
+            </div>
+            <div class="img-fallback" id="resultFallback" hidden>
+              <svg class="fallback-icon" aria-hidden="true"><use href="#i-image"></use></svg>
+              <p id="resultFallbackText">结果图加载失败</p>
+              <button type="button" class="btn btn-sm" id="resultRetryBtn">重试加载</button>
+            </div>
+            <div class="result-badge" id="resultBadge" hidden>—</div>
+          </div>
+        </div>
+
+        <div class="stage-loading" id="stageLoading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="stageLoadingText">处理中…</span>
+        </div>
+
+        <div class="stage-error" id="stageError" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-warn"></use></svg>
+          <span id="stageErrorText">出错了</span>
+          <button type="button" class="icon-btn" id="stageErrorDismiss" aria-label="关闭错误提示">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <footer class="viewport-foot">
+        <div class="foot-info" id="footInfo">正在初始化…</div>
+        <button type="button" class="btn btn-primary" id="exportBtn" title="按导出长边渲染全分辨率图片并下载">
+          <span class="spinner spinner-sm" id="exportSpinner" hidden aria-hidden="true"></span>
+          <svg class="icon" id="exportIcon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span id="exportBtnText">导出全分辨率</span>
+        </button>
+      </footer>
+    </section>
+
+    <aside class="params-panel panel" aria-label="参数面板">
+      <div class="params-head">
+        <h2 class="params-title">
+          <button type="button" class="params-toggle" id="paramsToggleAll" aria-expanded="true" title="折叠 / 展开全部参数组">
+            <span class="fold-square" aria-hidden="true"></span>
+            <span>参数</span>
+          </button>
+        </h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="paramsResetAll">全部默认</button>
+      </div>
+      <p class="params-sub" id="paramsSub">正在加载参数…</p>
+      <div class="params-scroll" id="paramsGroups">
+        <div class="params-skeleton" aria-hidden="true">
+          <div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div>
+          <div class="sk-line"></div><div class="sk-line"></div>
+        </div>
+      </div>
+      <div class="params-foot">
+        <span class="params-hint" id="paramsHint">改动参数会自动更新预览（结果页生效）</span>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="boot-overlay" id="bootOverlay">
+    <div class="boot-card">
+      <svg class="boot-logo" aria-hidden="true"><use href="#i-logo"></use></svg>
+      <div class="boot-spinner" id="bootSpinner"><span class="spinner" aria-hidden="true"></span></div>
+      <p id="bootText">正在加载参数与演示图…</p>
+      <div class="boot-error" id="bootError" hidden>
+        <p id="bootErrorText">初始化失败</p>
+        <button type="button" class="btn btn-primary btn-sm" id="bootRetryBtn">重试</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/params.js" defer></script>
+  <script src="/editor.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

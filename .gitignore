@@ -1,0 +1,44 @@
+# 依赖与构建
+node_modules/
+oh_modules/
+.hvigor/
+**/build/
+**/.cxx/
+local.properties
+*.hap
+*.app
+*.appex
+
+# 签名材料（绝不入库）
+*.p7b
+*.p12
+*.cer
+*.csr
+*.keystore
+*.jks
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 运行产物与私有数据（绝不入库）
+data/raw/
+scan_app/out/
+scan_app/data/demo_private/
+scan_app/data/uploads/
+logs/
+*.log
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

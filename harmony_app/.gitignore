@@ -1,0 +1,25 @@
+# DevEco / HarmonyOS build outputs
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+/.hvigor
+/hvigor/hvigor-config.local.json5
+**/build
+**/.cxx
+**/.hvigor
+**/oh_modules
+*.hap
+*.app
+*.appex
+*.p7b
+*.p12
+*.cer
+*.csr
+*.keystore
+*.jks
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db

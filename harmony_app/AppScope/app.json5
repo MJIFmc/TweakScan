@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.mjif.tweakscan",
+    "vendor": "mjif",
+    "versionCode": 1000000,
+    "versionName": "0.6.8",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

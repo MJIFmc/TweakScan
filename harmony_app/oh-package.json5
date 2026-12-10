@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "tweakscan",
+  "version": "1.0.0",
+  "description": "匠准扫描 TweakScan —— 手动四角 + 参数手调的本地文档扫描（无 AI）",
+  "main": "",
+  "author": "MJIFmc",
+  "license": "MIT",
+  "dependencies": {}
+}
