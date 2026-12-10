@@ -39,6 +39,12 @@
 | `scan_app/` | 网页算法原型：Flask + OpenCV，手动四角、透视、增强、二值化、参数面板 |
 | `docs/screenshots/` | 公开截图（均为程序合成的演示文档或空白界面） |
 
+## 下载
+
+- [最新 Release](https://github.com/MJIFmc/TweakScan/releases/tag/v0.6.8)
+- Release 提供 **unsigned release/debug HAP**，仅供开发者使用自己的证书/Profile 签名后侧载；不能直接 `hdc install`。
+- 没有可用 Profile 时，请从源码构建并把 `harmony_app/AppScope/app.json5` 中的 `bundleName` 改为你自己的包名，再用自己的 AGC 调试/发布证书签名。
+
 ## 快速开始
 
 ### 1. HarmonyOS App
@@ -109,6 +115,8 @@ TweakScan/
 - 处理过程中的原图和临时文件只存在于应用沙箱；导出图片由用户确认后写入系统相册。
 - 本仓库公开演示图均为**程序合成**的示例文档，姓名/编号/签名为虚构；真实拍摄的私人文档不随仓库分发，相关目录已被 `.gitignore` 排除。
 - README 中的鸿蒙截图裁掉了系统状态栏，仅保留应用界面；网页原型截图中使用了纯合成演示文档。
+- 在线隐私政策：https://mjifmc.github.io/TweakScan/privacy-policy.html  
+- 在线隐私权利：https://mjifmc.github.io/TweakScan/privacy-rights.html  
 - 详见 [PRIVACY.md](PRIVACY.md)。
 
 ## 开发说明
